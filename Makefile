@@ -33,4 +33,4 @@ ritual:
 	@python src/cosmic_ritual.py
 
 docs:
-	@zensical serve
+	@python -m zensical serve
