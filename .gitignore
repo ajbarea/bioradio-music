@@ -40,3 +40,7 @@ recordings/
 
 # Docs website
 site/
+
+# Mermaid renderer (docs_hooks/): its npm install and the drawings it caches
+docs_hooks/node_modules/
+.cache/mermaid-svg/
