@@ -5,7 +5,7 @@
 ```mermaid
 flowchart TD
     accTitle: From muscle to music
-    accDescr: The BioRadio streams raw EMG to the hackathon GUI, which passes it over LSL to the real-time bridge. The bridge windows the signal, filters it, extracts features and classifies the gesture; the gesture and its amplitude drive the MIDI controller, FluidSynth renders the notes, and the speakers play them.
+    accDescr: The BioRadio streams raw EMG to the hackathon GUI (hackathon_gui.py), which passes it over LSL to the real-time bridge (cosmic_ritual.py). The bridge windows the signal, filters it (signal_processing.py), extracts features and classifies the gesture with a RandomForest (pipeline.py); the gesture and its amplitude drive the MIDI controller (midi_engine.py), FluidSynth renders the notes, and the speakers play them.
     %% motion: BR GUI capture bridge CR SP PP RF bridge audio MC FS SPK
     subgraph capture ["Signal capture"]
         direction LR
