@@ -29,6 +29,10 @@ Biological Static ──► The Ritual ──► The Oracle (ML) ──► Sonic
 
 Summoned in 24 hours of frantic ritual at the AWARE-AI Spring Hackathon at RIT (Feb 2026) by Victor Lockwood, Parth Kapur, Grant Bosworth, Sophia Caruana, and AJ Barea.
 
+[![The MIDI engine playing chords on four instruments; click to watch the 23-second demo with sound](docs/assets/media/midi-engine-demo-play.webp)](https://ajbarea.github.io/bioradio-music/midi-engine/#see-it-run)
+
+*Hear the Sonic Engine: the 23-second demo plays on the [MIDI Engine page](https://ajbarea.github.io/bioradio-music/midi-engine/#see-it-run).*
+
 ---
 
 ## Quick start
