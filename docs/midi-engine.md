@@ -1,5 +1,15 @@
 # :material-piano: MIDI Engine
 
+## See it run
+
+<figure markdown="span">
+  <video controls preload="metadata" playsinline width="100%"
+         poster="../assets/media/midi-engine-demo-poster.webp">
+    <source src="assets/media/midi-engine-demo.mp4" type="video/mp4">
+  </video>
+  <figcaption>The MIDI engine during the hackathon (23 s, with sound): <code>make music</code> plays a C major chord on nylon guitar, piano, strings and electric guitar, then the verse chords of two of the team's songs, then simulated classifier input standing in for the arm gestures.</figcaption>
+</figure>
+
 ## How it works
 
 The MIDI engine uses **pyFluidSynth** to render audio directly to your speakers.
