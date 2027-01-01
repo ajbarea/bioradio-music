@@ -358,3 +358,68 @@ html { scroll-behavior: smooth; }
 ::-webkit-scrollbar-track { background: var(--void-bg-darker); }
 ::-webkit-scrollbar-thumb { background: var(--eldritch-purple); border-radius: 4px; }
 ::-webkit-scrollbar-thumb:hover { background: var(--necrotic-green); }
+
+/* Keep light-mode links readable without changing the site's blinding palette. */
+[data-md-color-scheme="default"] {
+  --md-primary-fg-color: #ffff00;
+  --md-accent-fg-color: #8b0000;
+}
+
+[data-md-color-scheme="default"] .md-header,
+[data-md-color-scheme="default"] .md-header__topic,
+[data-md-color-scheme="default"] .md-header__button,
+[data-md-color-scheme="default"] .md-search__button,
+[data-md-color-scheme="default"] .md-source {
+  color: #000 !important;
+}
+
+[data-md-color-scheme="slate"] .md-header__topic,
+[data-md-color-scheme="slate"] .md-header__title,
+[data-md-color-scheme="slate"] .md-header__title .md-header__topic,
+[data-md-color-scheme="slate"] .md-header__button,
+[data-md-color-scheme="slate"] .md-search__button,
+[data-md-color-scheme="slate"] .md-source {
+  color: var(--starry-white) !important;
+}
+
+[data-md-color-scheme="default"] .md-nav__link,
+[data-md-color-scheme="default"] .md-nav__link--active,
+[data-md-color-scheme="default"] .md-typeset a,
+[data-md-color-scheme="default"] .filename,
+[data-md-color-scheme="default"] .md-typeset .filename {
+  color: #000 !important;
+  text-decoration-color: #8b0000;
+}
+
+[data-md-color-scheme="default"] .md-typeset .highlight .filename {
+  color: #000 !important;
+  background: #fff !important;
+  animation: none !important;
+  text-shadow: none !important;
+}
+
+[data-md-color-scheme="default"] .md-typeset .md-button--primary {
+  background-color: #6a0080 !important;
+  border-color: #6a0080 !important;
+  color: #fff !important;
+  text-shadow: none !important;
+  animation: none !important;
+}
+
+[data-md-color-scheme="default"] .md-typeset .md-button--primary:hover {
+  background-color: #4c005c !important;
+  border-color: #4c005c !important;
+  color: #fff !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
