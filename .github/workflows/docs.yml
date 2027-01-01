@@ -53,6 +53,9 @@ jobs:
         env:
           MERMAID_SVG_REQUIRED: "1"
         run: python -m zensical build --clean --strict
+      - name: Prune Mermaid cache
+        if: hashFiles('docs_hooks/prune_cache.py') != ''
+        run: python3 docs_hooks/prune_cache.py
       - name: Upload Artifact
         if: github.event_name != 'pull_request'
         uses: actions/upload-pages-artifact@v4

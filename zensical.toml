@@ -16,7 +16,7 @@ nav = [
 ]
 
 extra_css = ["stylesheets/extra.css", "stylesheets/figures.css"]
-extra_javascript = ["javascripts/figures.js"]
+extra_javascript = ["javascripts/reveal.js", "javascripts/figures.js"]
 
 # Zensical's default Markdown extensions, restated because naming any extension replaces the
 # whole list. The one change: the mermaid fence is drawn to inline SVG at build time by
@@ -59,6 +59,7 @@ custom_checkbox = true
 # Theme
 # ---------------------------------------------------------------------------
 [project.theme]
+custom_dir = "overrides"
 language = "en"
 
 features = [
