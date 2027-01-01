@@ -1,0 +1,275 @@
+/* Shared by every sister docs site. The canonical copy is in techne
+   (plugins/techne/skills/docs-site/templates/shared/); edit it there and run the
+   docs-site sync, never in a site. overrides/main.html loads it. */
+
+/* Inline code in a table breaks between words, never inside one. Zensical gives code
+   `word-break: break-word`, which counts a break after every character toward a
+   column's minimum width, so a table squeezes a code column until identifiers split;
+   `word-break: normal` still breaks after a hyphen (techne:research-|grounded).
+   javascripts/shared.js wraps each word in .nobr; without it, the code stays on one
+   line. A table wider than its column scrolls inside its own box, which WCAG 1.4.10
+   allows for data tables. The two white-space rules are !important: a site's own CSS
+   loads after this file and may use a more specific selector. */
+.md-typeset table:not([class]) :not(pre) > code {
+  white-space: nowrap !important;
+}
+
+.md-typeset table:not([class]) :not(pre) > code.words {
+  white-space: normal !important;
+}
+
+.md-typeset table:not([class]) code .nobr {
+  white-space: nowrap;
+}
+
+/* Zensical's script wraps each table in .md-typeset__scrollwrap, the box that scrolls.
+   javascripts/shared.js makes a box that overflows a labelled, keyboard-focusable
+   region, and that box shows a shadow, in the text color so both schemes see it, at
+   an edge with more table past it (the covers scroll with the content, the shadows
+   stay put). The covers are the page color, so a tinted admonition or details block
+   skips them. */
+.md-typeset__scrollwrap[role="region"] {
+  background:
+    linear-gradient(to right, var(--md-default-bg-color) 30%, transparent) left / 2.5rem 100% no-repeat local,
+    linear-gradient(to left, var(--md-default-bg-color) 30%, transparent) right / 2.5rem 100% no-repeat local,
+    radial-gradient(farthest-side at 0 50%, color-mix(in srgb, var(--md-default-fg-color) 30%, transparent), transparent) left / 0.9rem 100% no-repeat scroll,
+    radial-gradient(farthest-side at 100% 50%, color-mix(in srgb, var(--md-default-fg-color) 30%, transparent), transparent) right / 0.9rem 100% no-repeat scroll;
+}
+
+.md-typeset__scrollwrap[role="region"] table:not([class]) {
+  background-color: transparent;
+}
+
+:is(.admonition, details) .md-typeset__scrollwrap[role="region"] {
+  background: none;
+}
+
+:is(.admonition, details) .md-typeset__scrollwrap[role="region"] table:not([class]) {
+  background-color: var(--md-default-bg-color);
+}
+
+.md-typeset__scrollwrap:focus-visible {
+  outline: 0.1rem solid var(--md-accent-fg-color);
+  outline-offset: -0.1rem;
+}
+
+/* Zensical caps the layout at 61rem so prose stays near 80-100 characters a line;
+   on a wide screen its documented widening, 1440px, gives tables room. From 125em
+   the root font is 150% and 61rem is already wider, so the larger value wins. */
+@media screen and (min-width: 100em) {
+  .md-grid {
+    max-width: max(61rem, 1440px);
+  }
+}
+
+/* For a site with Mermaid diagrams: the build draws each as an SVG with its own layout
+   rules (techne's docs_hooks, synced only to such a site). A diagram the build could not
+   draw goes to Zensical's browser renderer as pre.mermaid-pending. While scripts run, its
+   source stays hidden in a quiet box instead of flashing before the picture replaces it;
+   after 8 s (no network, say) the source shows. Readers without scripts see the source at
+   once. The reveal is a single step, not motion. */
+@media (scripting: enabled) {
+  .md-typeset pre.mermaid-pending {
+    min-height: 8rem;
+    background-color: var(--md-code-bg-color);
+    border-radius: 0.1rem;
+  }
+
+  .md-typeset pre.mermaid-pending > code {
+    visibility: hidden;
+    animation: mermaid-source 0s 8s forwards;
+  }
+}
+
+@keyframes mermaid-source {
+  to {
+    visibility: visible;
+  }
+}
+
+/* Side panels toggle (javascripts/shared.js): hides the navigation and the
+   table of contents on screens wide enough to show them, so the page takes the
+   full width. Below 76.25em Zensical turns the navigation into its drawer, so the
+   button and the hiding apply only above that. */
+.md-header__button.sidebars-toggle {
+  display: none;
+}
+
+@media screen and (min-width: 76.25em) {
+  .md-header__button.sidebars-toggle {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 2.2rem;
+    height: 2.2rem;
+    margin: 0 0.2rem;
+    padding: 0;
+    color: currentcolor;
+    background: none;
+    border: 0;
+    border-radius: 0.2rem;
+    cursor: pointer;
+    opacity: 0.85;
+  }
+
+  .sidebars-toggle:hover,
+  .sidebars-toggle:focus-visible {
+    opacity: 1;
+    background-color: color-mix(in srgb, currentcolor 12%, transparent);
+  }
+
+  .sidebars-toggle svg {
+    width: 1.2rem;
+    height: 1.2rem;
+    fill: currentcolor;
+  }
+
+  [data-sidebars="hidden"] .md-sidebar--primary,
+  [data-sidebars="hidden"] .md-sidebar--secondary {
+    display: none;
+  }
+
+  /* Zensical widens the content margins for the sidebars beside it, with a selector
+     (.md-sidebar--primary:not([hidden]) ~ .md-content > .md-content__inner) this one
+     has to outrank. */
+  [data-sidebars="hidden"] .md-main .md-content > .md-content__inner.md-typeset {
+    margin-right: 0.8rem;
+    margin-left: 0.8rem;
+  }
+}
+
+/* AJ's brand mark in the footer, between the year and the name. The image is a mask
+   filled with the footer's own text color, so it reads in both color schemes with no
+   per-site image or invert rule. mask-image is Baseline widely available since
+   December 2023 (MDN); the -webkit- copy covers older WebKit. In forced-colors mode
+   the fill becomes CanvasText, since a background would otherwise be dropped. */
+.md-copyright .footer-brand {
+  display: inline-block;
+  width: 0.583em;
+  height: 1em;
+  margin: 0 0.15rem;
+  vertical-align: -0.18em;
+  background-color: currentColor;
+  opacity: 0.75;
+  --footer-brand: url("data:image/png;base64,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");
+  -webkit-mask: var(--footer-brand) center / contain no-repeat;
+  mask: var(--footer-brand) center / contain no-repeat;
+}
+
+@media (forced-colors: active) {
+  .md-copyright .footer-brand {
+    background-color: CanvasText;
+    forced-color-adjust: none;
+  }
+}
+
+/* Metric-matched fallback faces for Inter and JetBrains Mono so the system fallback
+   matches line height and character width until the Google web font arrives. Computed from
+   Google Fonts woff2 and local font metrics by font_fallbacks.py, in techne's docs-site
+   skill, using the Chrome / Fontaine equations
+   (https://developer.chrome.com/blog/font-fallbacks,
+   https://developer.chrome.com/blog/framework-tools-font-fallback). */
+@font-face {
+  font-family: "Inter Fallback";
+  src: local("Arial"), local("Helvetica"), local("Arimo"), local("Liberation Sans");
+  font-weight: 100 599;
+  size-adjust: 107.1194%;
+  ascent-override: 90.4365%;
+  descent-override: 22.518%;
+  line-gap-override: 0%;
+}
+
+@font-face {
+  font-family: "Inter Fallback";
+  src: local("Arial Bold"), local("Helvetica Bold"), local("Arimo Bold"), local("Liberation Sans Bold");
+  font-weight: 600 900;
+  size-adjust: 102.5432%;
+  ascent-override: 94.4723%;
+  descent-override: 23.5229%;
+  line-gap-override: 0%;
+}
+
+@font-face {
+  font-family: "Inter Fallback DejaVu";
+  src: local("DejaVu Sans");
+  font-weight: 100 599;
+  size-adjust: 93.9481%;
+  ascent-override: 103.1154%;
+  descent-override: 25.6749%;
+  line-gap-override: 0%;
+}
+
+@font-face {
+  font-family: "Inter Fallback DejaVu";
+  src: local("DejaVu Sans Bold");
+  font-weight: 600 900;
+  size-adjust: 85.7143%;
+  ascent-override: 113.0208%;
+  descent-override: 28.1413%;
+  line-gap-override: 0%;
+}
+
+@font-face {
+  font-family: "Inter Fallback Roboto";
+  src: local("Roboto");
+  font-weight: 100 599;
+  size-adjust: 107.3546%;
+  ascent-override: 90.2384%;
+  descent-override: 22.4686%;
+  line-gap-override: 0%;
+}
+
+@font-face {
+  font-family: "Inter Fallback Roboto";
+  src: local("Roboto Bold");
+  font-weight: 600 900;
+  size-adjust: 108.7379%;
+  ascent-override: 89.0904%;
+  descent-override: 22.1828%;
+  line-gap-override: 0%;
+}
+
+@font-face {
+  font-family: "JetBrains Mono Fallback";
+  src: local("Courier New"), local("Cousine"), local("Liberation Mono"), local("Noto Mono");
+  font-weight: 100 599;
+  size-adjust: 99.9837%;
+  ascent-override: 102.0166%;
+  descent-override: 30.0049%;
+  line-gap-override: 0%;
+}
+
+@font-face {
+  font-family: "JetBrains Mono Fallback";
+  src: local("Courier New Bold"), local("Cousine Bold"), local("Liberation Mono Bold");
+  font-weight: 600 900;
+  size-adjust: 99.9837%;
+  ascent-override: 102.0166%;
+  descent-override: 30.0049%;
+  line-gap-override: 0%;
+}
+
+@font-face {
+  font-family: "JetBrains Mono Fallback DejaVu";
+  src: local("DejaVu Sans Mono");
+  font-weight: 100 599;
+  size-adjust: 99.6594%;
+  ascent-override: 102.3486%;
+  descent-override: 30.1025%;
+  line-gap-override: 0%;
+}
+
+@font-face {
+  font-family: "JetBrains Mono Fallback DejaVu";
+  src: local("DejaVu Sans Mono Bold");
+  font-weight: 600 900;
+  size-adjust: 99.6594%;
+  ascent-override: 102.3486%;
+  descent-override: 30.1025%;
+  line-gap-override: 0%;
+}
+
+body {
+  --md-text-font-family: var(--md-text-font, _), "Inter Fallback", "Inter Fallback DejaVu", "Inter Fallback Roboto", -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif;
+  --md-code-font-family: var(--md-code-font, _), "JetBrains Mono Fallback", "JetBrains Mono Fallback DejaVu", SFMono-Regular, Consolas, Menlo, monospace;
+}
