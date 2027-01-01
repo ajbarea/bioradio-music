@@ -373,22 +373,16 @@ html { scroll-behavior: smooth; }
   color: #000 !important;
 }
 
-[data-md-color-scheme="slate"] .md-header__topic,
-[data-md-color-scheme="slate"] .md-header__title,
-[data-md-color-scheme="slate"] .md-header__title .md-header__topic,
-[data-md-color-scheme="slate"] .md-header__button,
-[data-md-color-scheme="slate"] .md-search__button,
-[data-md-color-scheme="slate"] .md-source {
-  color: var(--starry-white) !important;
-}
-
 [data-md-color-scheme="default"] .md-nav__link,
-[data-md-color-scheme="default"] .md-nav__link--active,
 [data-md-color-scheme="default"] .md-typeset a,
 [data-md-color-scheme="default"] .filename,
 [data-md-color-scheme="default"] .md-typeset .filename {
   color: #000 !important;
   text-decoration-color: #8b0000;
+}
+
+[data-md-color-scheme="default"] .md-nav__link--active {
+  color: #8b0000 !important;
 }
 
 [data-md-color-scheme="default"] .md-typeset .highlight .filename {
